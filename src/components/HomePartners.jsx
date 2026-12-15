@@ -15,7 +15,7 @@ export default function HomePartners() {
 
   return (
     <PartnersSection
-      sponsors={sponsors}
+      sponsors={sponsors.filter((s) => s.tier !== "Event Partner")}
       cta={
         <Link
           to="/partners"
