@@ -6,6 +6,7 @@ import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
 import TeamMemberCard from "@/components/TeamMemberCard";
 import CoCreatorSection from "@/components/CoCreatorSection";
+import AboutPartners from "@/components/AboutPartners";
 import { Image } from "@/components/ui/image";
 import usePageMeta from "@/hooks/use-page-meta";
 
@@ -158,6 +159,7 @@ export default function AboutSSR() {
       </section>
 
       <CoCreatorSection />
+      <AboutPartners />
 
       {/* TEAM */}
       <section id="team" className="relative py-20 scroll-mt-24">

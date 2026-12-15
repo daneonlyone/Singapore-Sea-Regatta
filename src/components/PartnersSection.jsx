@@ -2,14 +2,15 @@ import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
 import PartnerCard from "@/components/PartnerCard";
 
-const FEATURED_TIERS = ["Title Sponsor", "Event Partner"];
+const TIER_ORDER = ["Title Sponsor", "Event Partner", "Official Partners"];
 
 export default function PartnersSection({ sponsors, cta }) {
-  const featured = FEATURED_TIERS
+  const tiers = TIER_ORDER
     .map((tier) => ({ tier, items: sponsors.filter((s) => s.tier === tier) }))
     .filter((t) => t.items.length);
-  const official = sponsors.filter((s) => s.tier === "Official Partners");
-  const rest = official.length ? [{ tier: "Official Partners", items: official }] : [];
+
+  const title = tiers.find((t) => t.tier === "Title Sponsor");
+  const rest = tiers.filter((t) => t.tier !== "Title Sponsor");
 
   return (
     <section className="relative py-24">
@@ -22,21 +23,17 @@ export default function PartnersSection({ sponsors, cta }) {
 
         {cta && <Reveal className="mt-8 text-center" delay={100}>{cta}</Reveal>}
 
-        {featured.length > 0 && (
-          <div className="mt-14 grid md:grid-cols-2 gap-8 mx-auto max-w-4xl">
-            {featured.map((t, i) => (
-              <Reveal key={t.tier} delay={i * 80} className={featured.length === 1 ? "md:col-span-2 mx-auto w-full max-w-xl" : ""}>
-                <div className="text-center">
-                  <TierLabel>{t.tier}</TierLabel>
-                  <div className="mt-5 grid gap-4">
-                    {t.items.map((s) => (
-                      <PartnerCard key={s.id} sponsor={s} featured />
-                    ))}
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
+        {title && (
+          <Reveal className="mt-14">
+            <div className="mx-auto max-w-xl text-center">
+              <TierLabel>Title Sponsor</TierLabel>
+              <div className="mt-5 grid gap-4">
+                {title.items.map((s) => (
+                  <PartnerCard key={s.id} sponsor={s} featured />
+                ))}
+              </div>
+            </div>
+          </Reveal>
         )}
 
         <div className="mt-16 space-y-14">
@@ -58,7 +55,7 @@ export default function PartnersSection({ sponsors, cta }) {
   );
 }
 
-function TierLabel({ children }) {
+export function TierLabel({ children }) {
   return (
     <div className="flex items-center gap-3 justify-center">
       <span className="h-px w-10 bg-gradient-to-r from-transparent to-primary/60" />
