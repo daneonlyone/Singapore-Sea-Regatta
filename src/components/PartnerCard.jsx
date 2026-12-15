@@ -2,7 +2,8 @@ import { Image } from "@/components/ui/image";
 import { cn } from "@/lib/utils";
 
 // Single partner tile. `featured` renders the larger title-sponsor treatment.
-export default function PartnerCard({ sponsor, featured = false }) {
+// `medium` renders a mid-size tile (e.g. Event Partner), smaller than `featured`.
+export default function PartnerCard({ sponsor, featured = false, medium = false }) {
   const Wrapper = sponsor.website ? "a" : "div";
   const linkProps = sponsor.website
     ? { href: sponsor.website, target: "_blank", rel: "noreferrer" }
@@ -32,12 +33,12 @@ export default function PartnerCard({ sponsor, featured = false }) {
       {sponsor.logo ? (
         <Image
           src={sponsor.logo}
-          className={cn("mx-auto w-full", featured ? "h-32 sm:h-40 max-w-[420px]" : "h-12 max-w-[160px]")}
+          className={cn("mx-auto w-full", featured ? "h-32 sm:h-40 max-w-[420px]" : medium ? "h-16 sm:h-20 max-w-[240px]" : "h-12 max-w-[160px]")}
           fittingType="fit" />
       ) : (
         <div className={cn(
           "font-heading font-bold text-neutral-900 leading-snug",
-          featured ? "text-2xl sm:text-3xl" : "text-sm"
+          featured ? "text-2xl sm:text-3xl" : medium ? "text-lg" : "text-sm"
         )}>
           {sponsor.name}
         </div>
