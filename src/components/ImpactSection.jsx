@@ -4,7 +4,6 @@ import { base44 } from "@/api/base44Client";
 import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
 import AnimatedCounter from "@/components/AnimatedCounter";
-import PlaceholderPanel from "@/components/PlaceholderPanel";
 import PullUpChallenge from "@/components/PullUpChallenge";
 import PvpaMilestoneCard from "@/components/pvpa/PvpaMilestoneCard";
 
@@ -45,14 +44,8 @@ export default function ImpactSection({ year = "2026" }) {
           </div>
         )}
 
+        {metrics?.length > 0 && (
         <div className="mt-6">
-          {metrics === null ? null : metrics.length === 0 ? (
-            <PlaceholderPanel
-              icon={HeartHandshake}
-              title="Impact figures coming soon"
-              body="Our final 2026 impact numbers are being verified with our healthcare and community partners. Check back shortly."
-            />
-          ) : (
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
               {metrics.map((m, i) => {
                 const Icon = ICONS[m.label] || HeartHandshake;
@@ -69,8 +62,8 @@ export default function ImpactSection({ year = "2026" }) {
                 );
               })}
             </div>
-          )}
         </div>
+        )}
       </div>
     </section>
   );
