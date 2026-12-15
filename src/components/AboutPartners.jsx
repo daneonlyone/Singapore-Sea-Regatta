@@ -26,7 +26,7 @@ export default function AboutPartners() {
 
           <Reveal className="relative text-center">
             <h2 className="mx-auto max-w-3xl text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-[1.1]">
-              SSR Co-creator &amp; <span className="text-gradient-ignite">Core Partner Team</span>
+              The partners <span className="text-gradient-ignite">behind SSR</span>
             </h2>
             <div className="mx-auto mt-7 h-0.5 w-20 bg-[hsl(var(--gold))]" />
           </Reveal>
@@ -55,7 +55,7 @@ export default function AboutPartners() {
 
           {official.length > 0 && (
             <Reveal delay={330} className="relative mt-16">
-              <TierLabel>Official Partners</TierLabel>
+              <TierLabel>SSR Co-creator &amp; Core Partner</TierLabel>
               <div className="mt-6 border-y border-[hsl(var(--gold)/0.35)] py-8">
                 <div className="flex flex-wrap justify-center gap-3 sm:gap-4">
                   {official.map((s) => (
