@@ -3,20 +3,32 @@
   "type": "object",
   "properties": {
     "name": {
-      "type": "string"
+      "type": "string",
+      "description": "Partner name as shown on the site"
     },
     "tier": {
       "type": "string",
-      "description": "Title Sponsor, Event Organiser, Official Partners, Corporate Sponsors, Fun Race Sponsors, Community Partners, Supporting Organisations, Other Sponsors"
+      "enum": [
+        "Title Sponsor",
+        "Event Partner",
+        "Official Partners"
+      ],
+      "enumColors": [
+        "purple",
+        "blue",
+        "gray"
+      ],
+      "default": "Official Partners",
+      "description": "Partner category"
     },
     "role": {
       "type": "string",
-      "description": "Partner role label e.g. Audio Partner, VIP Hospitality, Champion Race Prize Sponsor"
+      "description": "Partner role label e.g. Audio Partner, VIP Hospitality"
     },
     "logo": {
       "type": "string",
       "format": "file",
-      "description": "Upload the sponsor logo image"
+      "description": "Upload the partner logo image"
     },
     "website": {
       "type": "string",
@@ -24,7 +36,8 @@
     },
     "order": {
       "type": "number",
-      "default": 0
+      "default": 0,
+      "description": "Display order within its category (lower shows first)"
     }
   },
   "required": [
