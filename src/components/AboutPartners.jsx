@@ -42,7 +42,7 @@ export default function AboutPartners() {
 
           {event.length > 0 && (
             <Reveal delay={220} className="relative mt-14 flex flex-col items-center">
-              <TierLabel>Event Partner</TierLabel>
+              <TierLabel>SSR Co-creator &amp; Core Partner</TierLabel>
               <div className="mt-5 flex w-full flex-wrap justify-center gap-4">
                 {event.map((s) => (
                   <div key={s.id} className="w-full max-w-[360px]">
@@ -55,7 +55,7 @@ export default function AboutPartners() {
 
           {official.length > 0 && (
             <Reveal delay={330} className="relative mt-16">
-              <TierLabel>SSR Co-creator &amp; Core Partner</TierLabel>
+              <TierLabel>Official Partner</TierLabel>
               <div className="mt-6 border-y border-[hsl(var(--gold)/0.35)] py-8">
                 <div className="flex flex-wrap justify-center gap-3 sm:gap-4">
                   {official.map((s) => (
