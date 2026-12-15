@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight, Calendar, MapPin, Clock, ChevronDown, Users, Trophy, Handshake, Ticket } from "lucide-react";
 import SkeletonGrid from "@/components/SkeletonGrid";
-import HomePartners from "@/components/HomePartners";
+import AboutPartners from "@/components/AboutPartners";
 import { base44 } from "@/api/base44Client";
 import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
@@ -317,7 +317,7 @@ export default function Home() {
       {/* ===== PARTNERS ===== */}
       <div id="partners" className="scroll-mt-24">
         <LazySection>
-          <HomePartners />
+          <AboutPartners />
         </LazySection>
       </div>
     </div>);
